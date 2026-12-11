@@ -1,0 +1,33 @@
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -954,7 +954,30 @@
+ 	}
+ 
+ 	phydev->supported = features;
+ 	phydev->advertising = features;
+ 
++	if (phydev->phy_id == 0x00000128 || phydev->phy_id == 0x00000118) {
++		int ext;
++		phy_write(phydev, 0x1e, 0x27);
++		ext = phy_read(phydev, 0x1f);
++		if (ext >= 0) {
++			ext &= ~(1 << 15);
++			phy_write(phydev, 0x1f, ext);
++		}
++		phy_write(phydev, 0x1e, 0x50);
++		ext = phy_read(phydev, 0x1f);
++		if (ext >= 0) {
++			ext |= (1 << 6);
++			phy_write(phydev, 0x1f, ext);
++		}
++		phy_write(phydev, 0x1e, 0x4000);
++		ext = phy_read(phydev, 0x1f);
++		if (ext >= 0) {
++			ext |= (1 << 4);
++			phy_write(phydev, 0x1f, ext);
++		}
++		printk(KERN_INFO "yt8512(0x%08x): fixed sleep/50/4000\n", phydev->phy_id);
++	}
++
+ 	return 0;
+ }
