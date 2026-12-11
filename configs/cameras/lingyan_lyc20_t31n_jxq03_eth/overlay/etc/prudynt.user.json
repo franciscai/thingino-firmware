@@ -1,0 +1,65 @@
+{
+  "audio": {
+    "mic_enabled": true,
+    "spk_enabled": true
+  },
+  "motion": {
+    "cooldown_time": 5,
+    "enabled": false,
+    "min_time": 1,
+    "playonspeaker": false,
+    "post_time": 0,
+    "sensitivity": 1,
+    "video_length": 10
+  },
+  "osd": {
+    "burnin": {
+      "scale": 1
+    },
+    "sei": {
+      "entries": {
+        "clock": {
+          "format": "%F %T",
+          "position": "-10,-10",
+          "type": "timestamp"
+        },
+        "gain": {
+          "format": "%s",
+          "position": "10,-10",
+          "type": "gain"
+        },
+        "host": {
+          "format": "%s",
+          "position": "0,10",
+          "type": "hostname"
+        },
+        "uptime": {
+          "format": "%02lu:%02lu:%02lu",
+          "position": "-10,10",
+          "type": "uptime"
+        }
+      }
+    }
+  },
+  "stream0": {
+    "audio_enabled": true,
+    "bitrate": 1500,
+    "buffers": 1,
+    "fps": 20,
+    "gop": 20,
+    "height": 1080,
+    "max_gop": 40,
+    "mode": "CBR",
+    "rtsp_endpoint": "ch0",
+    "width": 1920
+  },
+  "stream1": {
+    "bitrate": 400,
+    "buffers": 1,
+    "height": 432
+  },
+  "stream2": {
+    "fps": 5,
+    "jpeg_channel": 1
+  }
+}

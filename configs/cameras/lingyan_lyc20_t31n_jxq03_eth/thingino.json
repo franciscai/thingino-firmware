@@ -1,0 +1,21 @@
+{
+  "daynight": {
+    "controls": {
+      "color": true,
+      "ir850": true,
+      "ir940": false,
+      "ircut": true,
+      "white": false
+    }
+  },
+  "gpio": {
+    "eth": {
+      "active_low": true,
+      "pin": 57,
+      "toggle": false
+    },
+    "ir850": 50,
+    "ircut": "53 52",
+    "white": 49
+  }
+}

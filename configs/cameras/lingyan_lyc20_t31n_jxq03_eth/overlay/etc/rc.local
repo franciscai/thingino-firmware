@@ -1,0 +1,15 @@
+#!/bin/sh
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+gpio set 59 1
+gpio set 60 1
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+
+echo "Ciao"
+
+gpio set 59 1
+gpio set 60 1
+exit 0
