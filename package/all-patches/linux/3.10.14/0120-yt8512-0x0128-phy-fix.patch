@@ -1,8 +1,6 @@
 --- a/drivers/net/phy/phy_device.c
 +++ b/drivers/net/phy/phy_device.c
-@@ -954,7 +954,30 @@
- 	}
- 
+@@ -956,6 +956,29 @@
  	phydev->supported = features;
  	phydev->advertising = features;
  
@@ -31,3 +29,4 @@
 +
  	return 0;
  }
+ int genphy_suspend(struct phy_device *phydev)
